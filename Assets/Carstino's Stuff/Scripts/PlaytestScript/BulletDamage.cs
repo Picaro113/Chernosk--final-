@@ -3,29 +3,15 @@ using UnityEngine.SceneManagement;
 
 public class BulletDamage : MonoBehaviour
 {
-    Scene scene;
-
-    public void Start()
-    {
-        scene = SceneManager.GetActiveScene();
-    }
-
     public void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            if (other.GetComponent<Health>() != null)
+            if (other.GetComponent<PlayerHealthManager>() != null)
             {
-                if (other.GetComponent<Health>().health > 0)
-                {
-                    other.GetComponent<Health>().onDamaged(10);
-                }
-                else if (other.GetComponent<Health>().health <= 0)
-                {
-                    SceneManager.LoadScene(scene.name, LoadSceneMode.Single);
-                }
+                other.GetComponent<PlayerHealthManager>().healthManager.onDamaged(10);
+                Destroy(gameObject);
             }
-            //Destroy(gameObject);
         }
         else
         {

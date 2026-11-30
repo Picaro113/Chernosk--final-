@@ -1,15 +1,9 @@
 using UnityEngine;
 
-public class Health : MonoBehaviour
+[CreateAssetMenu(fileName = "Health_Manager", menuName = "Health_Manager/Health_Manager")]
+public class Health : ScriptableObject
 {
     public float health;
-
-    public float maxhealth;
-
-    public void Start()
-    {
-        health = maxhealth;
-    }
 
     public void onDamaged(float damage)
     {

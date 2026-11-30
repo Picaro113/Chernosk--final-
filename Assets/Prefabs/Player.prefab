@@ -576,7 +576,6 @@ GameObject:
   - component: {fileID: 5695499891359873042}
   - component: {fileID: 8805285863114129087}
   - component: {fileID: 4317152134645730357}
-  - component: {fileID: 4361688049000667016}
   - component: {fileID: 7463057155496110107}
   - component: {fileID: 1658587504699360959}
   m_Layer: 0
@@ -649,20 +648,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RadiationSystem
   RadLevel: {fileID: 11400000, guid: 06125cf4f43e8c84db3b90f9e46492a0, type: 2}
   RadiationHealth: 100
---- !u!114 &4361688049000667016
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7702924978542739024}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f25004455de8de24b95e0f6cad0c2444, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  health: 100
-  maxhealth: 100
 --- !u!114 &7463057155496110107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -899,10 +884,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8901593837155998286, guid: e364dd8ceb16e724bb2b2b8ecd4f38e4, type: 3}
-      propertyPath: playerHealth
-      value: 
-      objectReference: {fileID: 4361688049000667016}
     - target: {fileID: 8901593837155998286, guid: e364dd8ceb16e724bb2b2b8ecd4f38e4, type: 3}
       propertyPath: playerMovement
       value: 
@@ -1318,6 +1299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dad7d1e2be87a624d818b4dcc6cf02c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentManager
+  heldAmmo: []
 --- !u!114 &6297193826347098275 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2013546172414662973, guid: 6da5e920dd22b8b4dbf1c2f719bdcc26, type: 3}
