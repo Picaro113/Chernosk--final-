@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7299694665217257460}
   - component: {fileID: 119621314089918668}
   - component: {fileID: 390952998673680376}
+  - component: {fileID: 911817668401078449}
   m_Layer: 9
   m_Name: TestDummy
   m_TagString: Enemy
@@ -199,6 +200,19 @@ MonoBehaviour:
   loseplayertime: 5
   Player: {fileID: 0}
   lostDuration: 0
+--- !u!114 &911817668401078449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5377596626750289848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 713467670b01438498ecd376c4fd7fde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthManager
+  enemyHealth: {fileID: 11400000, guid: 4159ab455bf89db4994d258028af22c1, type: 2}
 --- !u!1 &5963031006937652811
 GameObject:
   m_ObjectHideFlags: 0
