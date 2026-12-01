@@ -43,7 +43,7 @@ public class Bullet : MonoBehaviour
     void CreateBulletImpactEffect(Collision objectHit)
     {
         ContactPoint contact = objectHit.contacts[0];
-
+        
         GameObject hole = Instantiate(
             GlobalReference.Instance.bulletHolePrefab,
             contact.point,
