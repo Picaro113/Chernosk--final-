@@ -55,6 +55,7 @@ public class Searchers : MonoBehaviour
         hunger -= Time.deltaTime;
         stateMachine.Update();
         Debug.Log("currentstate is" + stateMachine.CurrentState);
+
         if (lostDuration == true)
         {
             loseplayertime -= Time.deltaTime;
@@ -69,6 +70,7 @@ public class Searchers : MonoBehaviour
         {
             loseplayertime = 5;
         }
+        
 
         if (seenEnemy == true)
         {
@@ -150,74 +152,22 @@ public class Searchers : MonoBehaviour
                     {
                         Debug.DrawRay(ray.origin, ray.direction * viewRadius);
                         seenEnemy = true;
+                        lostDuration = false;
                     }
                 }
             }
+            Debug.Log("Player is in view radius");
         }
-        else
+        if (Vector3.Distance(transform.position, Player.transform.position) > viewRadius && seenEnemy == false)
         {
-            seenEnemy = false;
+            Debug.Log("Player is outside view radius");
+            lostDuration = false;
         }
-
-
-        /// Collider[] targetsInViewRadius = Physics.OverlapSphere(transform.position, viewRadius, targetMask);
-        // for (int i = 0; i < targetsInViewRadius.Length; i++)
-        // {
-        //     Transform target = targetsInViewRadius[i].transform;
-        //     if (targetsInViewRadius[i].gameObject.CompareTag("Player"))
-        //     {
-        //         Debug.Log("Player is in the range view");
-        //     }
-        //     Player = target.gameObject;
-        //     Vector3 dirToTarget = (Player.transform.position - transform.position).normalized;
-        //     float dstToTarget = Vector3.Distance(transform.position, Player.transform.position);
-        //
-        //
-        //    
-        //
-        //
-        //
-        //     if (Vector3.Angle(transform.forward, dirToTarget) <= viewAngle / 2)
-        //     {
-        //         Ray ray = new Ray(transform.position, dirToTarget);
-        //         if (!Physics.Raycast(transform.position, dirToTarget, dstToTarget, obstacleMask) && Player.gameObject != gameObject)
-        //         {
-        //             if (target.gameObject.CompareTag("Player"))
-        //             {
-        //                 Debug.Log("this is the player in view angle");
-        //                 seenEnemy = true;
-        //                 Debug.DrawRay(ray.origin, ray.direction * viewRadius);
-        //             }
-        //         }
-        //     }
-        //     if (Vector3.Angle(transform.forward, dirToTarget) > viewAngle / 2)
-        //     {
-        //         Ray ray = new Ray(transform.position, dirToTarget);
-        //         if (!Physics.Raycast(transform.position, dirToTarget, dstToTarget, obstacleMask) && Player.gameObject != gameObject)
-        //         {
-        //             if (target.gameObject.CompareTag("Player"))
-        //             {
-        //                 Debug.Log("this is the player out of view angle");
-        //                 seenEnemy = false;
-        //                
-        //                 Debug.DrawRay(ray.origin, ray.direction * viewRadius);
-        //             }
-        //         }
-        //     }
-        //
-        //
-        //
-        //
-        // }
-        // if(targetsInViewRadius.Length == 0)
-        // {
-        //     seenEnemy = false;
-        //     Debug.Log("no enemies");
-        // }
-        //
-
-
-
+        if (Vector3.Distance(transform.position, Player.transform.position) > viewRadius && seenEnemy == true) 
+        {
+            Debug.Log("Player is outside view radius but enemy is chasing the player");
+            lostDuration = true;
+        }
     }
 
     public void shoot()
@@ -267,6 +217,14 @@ public class Searchers : MonoBehaviour
         {
             yield return new WaitForSeconds(delay);
             FindVisibleTargets();
+        }
+    }
+    
+    public IEnumerator TrackingTarget()
+    {
+        while (lostDuration == true)
+        {
+            yield return new WaitForSeconds(loseplayertime);
         }
     }
 }

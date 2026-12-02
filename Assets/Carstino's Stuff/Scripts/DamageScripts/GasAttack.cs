@@ -24,7 +24,7 @@ public class GasAttack : MonoBehaviour
             {
                 if (other.GetComponent<PlayerHealthManager>() != null)
                 {
-                    other.GetComponent<PlayerHealthManager>().healthManager.onDamaged(5);
+                    other.GetComponent<PlayerHealthManager>().onPlayerDamaged(5);
                     tickdamage = 0;
                 }
             }

@@ -5,23 +5,31 @@ public class PlayerHealthManager : MonoBehaviour
 {
     Scene scene;
 
-    public Health healthManager;
+    public float health;
 
     public void Start()
     {
         scene = SceneManager.GetActiveScene();
-        healthManager.health = 100;
+        health = 100;
     }
 
     public void Update()
     {
-        if (healthManager != null)
-        {
-            if (healthManager.health <= 0)
-            {
-                SceneManager.LoadScene(scene.name, LoadSceneMode.Single);
-            }
-        }
-        Debug.Log(healthManager.health + " this is the players health");
+        
     }
+
+    public void onPlayerDamaged(float damage)
+    {
+        health -= damage;
+        checkdeath();
+    }
+
+    public void checkdeath()
+    {
+        if (health <= 0)
+        {
+            SceneManager.LoadScene(scene.name, LoadSceneMode.Single);
+        }
+        Debug.Log(health + " this is the players health");
+    }    
 }

@@ -9,7 +9,7 @@ public class BulletDamage : MonoBehaviour
         {
             if (other.GetComponent<PlayerHealthManager>() != null)
             {
-                other.GetComponent<PlayerHealthManager>().healthManager.onDamaged(10);
+                other.GetComponent<PlayerHealthManager>().onPlayerDamaged(10);
                 Destroy(gameObject);
             }
         }
