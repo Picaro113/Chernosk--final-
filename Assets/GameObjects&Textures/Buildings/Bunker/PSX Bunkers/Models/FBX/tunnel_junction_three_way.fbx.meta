@@ -3,7 +3,27 @@ guid: ad2199ecd239cbe409b39a72c915f44d
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: concrete_1
+    second: {fileID: 2100000, guid: fa0c101d8c5be274c9a5a2a5d9a60f5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: drain_cover_1
+    second: {fileID: 2100000, guid: 999a42075b6f5994d874d481933d85e7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: metal_4
+    second: {fileID: 2100000, guid: bc3b86f9c74a67f4f9424ba107ed72e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: metal_floor_2
+    second: {fileID: 2100000, guid: 408edfeb3287e884b8be46314607c605, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

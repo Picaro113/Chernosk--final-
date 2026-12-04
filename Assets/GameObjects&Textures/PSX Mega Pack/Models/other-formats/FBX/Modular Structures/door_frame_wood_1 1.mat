@@ -26,10 +26,10 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _DITHERINGMETHOD_TEXTURERELATIVE
-  - _LIGHTINGMETHOD_LIT
+  - _LIGHTINGMETHOD_TEXEL_LIT
   - _SHADINGMETHOD_DEFAULT
   - _TEXTURESAMPLEMODE_POINT
-  - _VERTEXJITTERMODE_VIEW_SPACE
+  - _VERTEXJITTERMODE_DISABLED
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -128,14 +128,14 @@ Material:
     - _DstBlendAlpha: 0
     - _EnableAffineTextureMapping: 0
     - _EnableDithering: 0
-    - _EnableShadows: 0
+    - _EnableShadows: 1
     - _EnableTextureDownsampling: 0
     - _EnvironmentReflections: 1
     - _GlossMapScale: 1
     - _Glossiness: 0
     - _GlossyReflections: 1
     - _HueShift: 0
-    - _LIGHTINGMETHOD: 1
+    - _LIGHTINGMETHOD: 2
     - _LightnessMultiplier: 1
     - _Metallic: 0
     - _Metalness: 0
@@ -164,7 +164,7 @@ Material:
     - _UsePalette: 0
     - _UseSpecular: 0
     - _UseVertexColor: 0
-    - _VERTEXJITTERMODE: 1
+    - _VERTEXJITTERMODE: 0
     - _VertexPrecision: 153
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
