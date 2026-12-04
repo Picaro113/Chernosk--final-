@@ -1,7 +1,5 @@
 using System;
 using System.Collections;
-using TMPro;
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 public class Gun : MonoBehaviour
@@ -168,12 +166,12 @@ public class Gun : MonoBehaviour
     private void ReloadCompleted()
     {
         int bulletsNeeded = magazineSize - bulletsLeft;
-        int availableAmmo = WeaponManager.Instance.CheckAmmoLeftFor(thisWeaponModel);
+        int availableAmmo = EquipmentManager.instance.GetCurrentAmmo();
         int bulletsToReload = Math.Min(bulletsNeeded, availableAmmo);
 
         bulletsLeft += bulletsToReload;
 
-        WeaponManager.Instance.DecreaseTotalAmmo(bulletsToReload, thisWeaponModel);
+        EquipmentManager.instance.ConsumeAmmo(bulletsToReload);
 
         isReloading = false;
     }

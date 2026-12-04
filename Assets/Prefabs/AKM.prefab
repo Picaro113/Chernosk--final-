@@ -14963,6 +14963,7 @@ GameObject:
   - component: {fileID: 2761086960502267757}
   - component: {fileID: 4887064408652781402}
   - component: {fileID: 2576167696266798119}
+  - component: {fileID: 680560427057534896}
   m_Layer: 0
   m_Name: AKM
   m_TagString: Untagged
@@ -15088,3 +15089,16 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &680560427057534896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8619118118333566980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 806906dafdb81f24493a925c196ff33a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickUp
+  itemData: {fileID: 11400000, guid: d01167261a76cf040b85c6c7927824c5, type: 2}

@@ -12,8 +12,7 @@ public class LoadingScene : MonoBehaviour
     {
         LoadingScreen.SetActive(true);
         ProgressBar.value = 0;
-        StartCoroutine(LoadSceneAsync(sceneId));
-        
+        StartCoroutine(LoadSceneAsync(sceneId));     
     }
 
     IEnumerator LoadSceneAsync(int sceneId)

@@ -33,23 +33,17 @@ public class Bullet : MonoBehaviour
 
         if (objectHit.gameObject.CompareTag("Enemy"))
         {
-            if (objectHit.gameObject.GetComponent<Health>() != null)
+            if (objectHit.gameObject.GetComponent<EnemyHealthManager>() != null)
             {
-                if (objectHit.gameObject.GetComponent<Health>().health > 0)
-                {
-                    objectHit.gameObject.GetComponent<Health>().onDamaged(5);
-                }
-                else if (objectHit.gameObject.GetComponent<Health>().health <= 0)
-                {
-                    Destroy(objectHit.gameObject);
-                }
+                objectHit.gameObject.GetComponent<EnemyHealthManager>().enemyHealth.onDamaged(5);
+                Destroy(gameObject);
             }
         }
     }
     void CreateBulletImpactEffect(Collision objectHit)
     {
         ContactPoint contact = objectHit.contacts[0];
-
+        
         GameObject hole = Instantiate(
             GlobalReference.Instance.bulletHolePrefab,
             contact.point,
